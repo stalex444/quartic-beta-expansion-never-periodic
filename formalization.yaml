@@ -18,21 +18,21 @@ project:
     with sigma a non-real root of x^4 - x - 1, the same rational
     coordinates in the basis 1, Q, Q^2, Q^3 evaluated at sigma give y_0 = x,
     y_(k+1) = sigma y_k - d_k. Every digit 1 is followed by at least seven
-    digits 0, so on an eventually periodic orbit every |y_k| is at most
+    digits 0, so on an eventually periodic orbit of a rational start every |y_k| is at most
     2.43; one value above 2.43 therefore rules out eventual periodicity.
     Escape past 2.43 is certified by a single interval checker on integers
     at scale 2^64, proved sound in Lean with every constant proved, and run
     by decide +kernel (no native_decide): once for each m = 2, ..., 5000,
-    and once for all rationals below 1/5000 together (such a rational has
-    at least 42 leading digits 0; 126 leaves). The escape argument is
+    and once for all rationals in (0, 1/5000) together (such a rational has
+    at least 42 leading digits 0; 126 leaves in the Python mirror sanity/run_mirror.py). The escape argument is
     Akiyama's (2016, Lemma 2.1, threshold about 15.79, applied there to the
     expansion of 1); the seven-zeros digit rule sharpens the threshold to
     2.43. Schmidt (1980) implies that some rational has a non-eventually-
     periodic expansion in such a base; no quoting source attributes a named rational to him; Akiyama (1998,
     Proposition 3) covers every rational only when a conjugate has modulus
     at least the base, which is not the case here. The word greedy
-    matters: over a larger digit set every 1/m is eventually periodic in
-    base Q (Kala and Vavra 2019). The README's Scope section states the
+    matters: over a suitable larger digit set every 1/m has an eventually
+    periodic representation in base Q (Kala and Vavra 2019). The README's Scope section states the
     author's physical reading of the result, as an identification of the
     author's framework; no compared statement is a physical claim.
   authors:
@@ -85,7 +85,7 @@ sources:
       that beta is not a Parry number). Theorem 1.1: the root of
       x^n - x - 1 is a Parry number only for n = 2, 3; for n = 4, this Q, the
       expansion of 1 escapes at step 35. The entry uses the same escape idea
-      at the points 1/m and at the rationals below 1/5000, with the
+      at the points 1/m and at the rationals in (0, 1/5000), with the
       threshold sharpened from about 15.79 to 2.43 by the digit rule; the
       tail bound is proved here by its own argument. Read in full (arXiv
       version).
@@ -99,7 +99,7 @@ sources:
     note: >-
       Proposition 3: if some conjugate has modulus at least beta (and the
       ratio is not a root of unity), no rational in (0, 1) has a periodic
-      greedy expansion. Q is outside that regime, since |sigma| = 1.0633 is
+      greedy expansion (in his usage, eventually periodic). Q is outside that regime, since |sigma|, about 1.0633, is
       less than Q. In base sqrt 2, 1/5 has a non-periodic expansion; the
       text remarks that non-periodicity of a fixed element is usually easy
       to show. Read in the author-hosted copy; the printed version was not
@@ -114,7 +114,7 @@ sources:
     note: >-
       For a Pisot number every element of Q(beta) in [0, 1) is eventually
       periodic; if every rational in [0, 1) is eventually periodic, beta is
-      Pisot or Salem; if beta is neither, the eventually periodic rationals
+      Pisot or Salem; if beta is an algebraic integer that is neither, the eventually periodic rationals
       are nowhere dense. Nowhere density excludes no single 1/m, since the
       points 1/m are themselves nowhere dense. Known here through
       quotations; the paper itself was not read.
@@ -146,7 +146,7 @@ sources:
     note: >-
       If beta is not a Pisot unit, there are arbitrarily small rationals
       without a purely periodic expansion. Statement 2 is stronger for this
-      Q: no rational below 1/5000 has even an eventually periodic one.
+      Q: no rational in (0, 1/5000) has even an eventually periodic one.
   - title: "Periodic representations in algebraic bases"
     authors:
       - "Vitezslav Kala"
@@ -159,8 +159,8 @@ sources:
       Contrast: a base with no conjugate on the unit circle, Q among them,
       gives every element of Q(beta) an eventually periodic representation
       over some finite digit set, through 1/n periodic for every n. So the
-      compared statements hold for the greedy expansion (digits 0 and 1)
-      only.
+      compared statements concern the greedy expansion (digits 0 and 1); over
+      a suitable larger alphabet the conclusion fails.
 
 status:
   scope: >-
@@ -215,7 +215,7 @@ fidelity:
     bound is the range the single run was set to cover, not a threshold in the
     mathematics.
   notes: >-
-    The certificates are checked by decide +kernel: ten chunks of 500 values
+    The certificates are checked by decide +kernel: ten chunks of values
     of m (nine of 500, one of 499) for statement 1 with m <= 5000, and one branching run for statement
     2. An independent check outside Lean, sanity/escape.py, follows the orbit
     of 1/m in exact rational coordinates and finds the escape past 2.43 for
@@ -240,7 +240,7 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "For every m >= 2."
-    - source: "this work: no rational below 1/5000 has an eventually periodic greedy Q-expansion"
+    - source: "this work: no rational in (0, 1/5000) has an eventually periodic greedy Q-expansion"
       lean: "QuarticTick.small_rational_not_eventually_periodic"
       module: "Solution"
       status: "proved"

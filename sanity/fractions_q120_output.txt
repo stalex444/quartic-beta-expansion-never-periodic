@@ -1,0 +1,1 @@
+reduced p/q in (0, 1) with q < 120: 4353, all escape past 2.43; latest first escape k = 72 at 3/11

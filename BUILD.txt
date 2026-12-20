@@ -1,7 +1,7 @@
 BUILD RECORD — quartic-beta-expansion-never-periodic
 
 Toolchain: leanprover/lean4:v4.35.0-rc2; Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55 (lake-manifest.json).
-Machine: macOS, Apple silicon. Build date: 2026-12-20.
+Machine: macOS, Apple silicon. Build date: 2026-12-20 (UTC).
 
 lake build (targets QuarticEscape, Challenge, Solution), last lines:
   warning: Challenge.lean:29:8: declaration uses `sorry`
@@ -42,6 +42,9 @@ Independent numerical check outside Lean (python3 sanity/escape.py 300; mpmath, 
   m = 12: |y_k| > 2.43 first at k = 24 (|y_k| = 2.56468)
   m = 2..300: every 1/m escapes; latest first escape k = 65 at m = 183
 
+Second check outside Lean (python3 sanity/fractions_q120.py; every reduced p/q in (0, 1) with q < 120):
+  reduced p/q in (0, 1) with q < 120: 4353, all escape past 2.43; latest first escape k = 72 at 3/11
+
 Not run locally: the registry's own Comparator run in its sandbox, its replay and its rendering step
 (the preflight workflow runs them on a pushed commit).
 
@@ -54,14 +57,16 @@ FILES (sha256):
   054162f2d2fbd78525905d523edfe928b2a8f369874cf91bf5fbda6db6a7801c  QuarticEscape/Checker.lean
   a0cb8630cf6af45278757bab3edb60ff0a4900e323db0d6cd88c13126eeca5e0  QuarticEscape/Controls.lean
   d4006ef4b59e90964b5076dadfdb5f0a8e7a486bd5f5e8cacb7b8bf26a2d40f4  QuarticEscape/Main.lean
-  07f07dc1283fb13d914449ff0652e1ababd18170396cf0acf1db6dc79ed2c5cf  README.md
+  c0bff40d324cba984a9b022e9c83e580ad2ed1836fce49012319911485ffc4c7  README.md
   61f282d8f555cb3e3134c0c204df5f1afe30a096c32dc5541a0c5d3cfb0b4e7b  Solution.lean
   a2851be24048d03dc6a7c5c94471410bc8530d608f802a00de14580b70d50555  comparator.json
-  bc01bc92e1e9f25452872e36a787714b66d91d5a894f8c9a22fed2a2a889bd9d  formalization.yaml
+  870b46ce3544f76a55ec11045d3747884167b0ff6eb8e31c62ee780af335fcae  formalization.yaml
   190de181b8afe88656cfb4007ef103136e07714e3aa4ea9425c3aa2211def533  lake-manifest.json
   e9a3113c007a143e903a2d9f38b40d021c0677e502028e50e98e03250349e77b  lakefile.toml
   8dc8d6f560141069d9073e370611716ef77ada0da8ffa37e2149f44b2e63ac7a  lean-toolchain
   0df3a7c587ed71642616fbf8b1cd5308114409bb7a1d7615ba054bdb817e8c25  sanity/escape.py
   ca4aabb1ca6b7505262c8702a64f6f22348eeb65e658f33040ecb2ea2d51bb35  sanity/escape_output.txt
+  924810d791bb38b0ee55660e176f25415b4e2aec7c440f3414b2c7e967a944be  sanity/fractions_q120.py
+  145398a6e03a60ba5861cce4398c55f51fb9cfd246c9f9d6d9a59159ef35ec31  sanity/fractions_q120_output.txt
   d56547d247f0b267c59cb78272097cdc9e15fdef0d33a9c341b6c58908aa206d  sanity/run_mirror.py
   a31b6543e43ec19c1589dd6dccc7868182d322ac1266822b43ed530ec5c09834  sanity/run_mirror_output.txt
