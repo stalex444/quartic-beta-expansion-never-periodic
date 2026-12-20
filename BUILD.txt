@@ -46,7 +46,7 @@ Not run locally: the registry's own Comparator run in its sandbox, its replay an
 (the preflight workflow runs them on a pushed commit).
 
 FILES (sha256):
-  444455b6791c1d641d2bc391e609e9dd86f94fc10c7e8128b83f0916069365d6  .github/workflows/palomar-preflight.yml
+  8819822e5911f520db4cd24dd0c46a3b39f2e9d073c217a1382b073682d7f0e4  .github/workflows/palomar-preflight.yml
   b3ad09fc93f83fdbd0bee771258dd4a58d3798fd7e6048611dde5a804bb43f1e  .gitignore
   5f51320a91e450337b78c1e732605df9765c602bb6d850ecd14574564f6178c4  Challenge.lean
   d32be532ae3b0129081943d5ba0140833d203720b69e21bc64c735160db351cb  LICENSE
