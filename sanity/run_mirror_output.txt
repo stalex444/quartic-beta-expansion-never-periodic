@@ -1,0 +1,2 @@
+eps run: True {'leaves': 126, 'maxdepth': 116, 'steps': 596}
+direct m=2..5000: fails=[] (0) worst depth=89

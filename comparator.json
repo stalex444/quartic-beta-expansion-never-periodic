@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "QuarticTick.unit_fraction_not_eventually_periodic",
+    "QuarticTick.small_rational_not_eventually_periodic",
+    "QuarticTick.exists_quartic"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,256 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+# Review status: self-assessed by the author. New entry. Lean 4.35.0-rc2 / Mathlib 065356127b1d.
+
+project:
+  name: "The greedy expansion of 1/m in base Q, the real root of x^4 = x + 1, is never eventually periodic"
+  description: >-
+    Three compared statements. Let Q be the real root greater than 1 of
+    x^4 = x + 1 (about 1.2207), and let T x = Q x - floor(Q x) be its
+    beta-transformation (Renyi 1957, Parry 1960), the greedy algorithm with
+    digits 0 and 1, written in Lean with Int.fract. Q is neither Pisot nor
+    Salem: its complex conjugates have modulus about 1.0633 > 1. (1) For
+    every integer m >= 2, the orbit of 1/m under T is not eventually
+    periodic, that is, the greedy Q-expansion of 1/m is not eventually
+    periodic. (2) For every rational r with 0 < r < 1/5000, the orbit of r
+    under T is not eventually periodic. (3) Non-vacuity: a real Q > 1 with
+    Q^4 = Q + 1 exists. The proof follows the orbit at the complex place:
+    with sigma a non-real root of x^4 - x - 1, the same rational
+    coordinates in the basis 1, Q, Q^2, Q^3 evaluated at sigma give y_0 = x,
+    y_(k+1) = sigma y_k - d_k. Every digit 1 is followed by at least seven
+    digits 0, so on an eventually periodic orbit every |y_k| is at most
+    2.43; one value above 2.43 therefore rules out eventual periodicity.
+    Escape past 2.43 is certified by a single interval checker on integers
+    at scale 2^64, proved sound in Lean with every constant proved, and run
+    by decide +kernel (no native_decide): once for each m = 2, ..., 5000,
+    and once for all rationals below 1/5000 together (such a rational has
+    at least 42 leading digits 0; 126 leaves). The escape argument is
+    Akiyama's (2016, Lemma 2.1, threshold about 15.79, applied there to the
+    expansion of 1); the seven-zeros digit rule sharpens the threshold to
+    2.43. Schmidt (1980) implies that some rational has a non-eventually-
+    periodic expansion in such a base; no quoting source attributes a named rational to him; Akiyama (1998,
+    Proposition 3) covers every rational only when a conjugate has modulus
+    at least the base, which is not the case here. The word greedy
+    matters: over a larger digit set every 1/m is eventually periodic in
+    base Q (Kala and Vavra 2019). The README's Scope section states the
+    author's physical reading of the result, as an identification of the
+    author's framework; no compared statement is a physical claim.
+  authors:
+    - "Stephanie Alexander"
+  license: "MIT"
+  responsible_maintainers:
+    - "Stephanie Alexander"
+
+classification:
+  # MSC2020: 11K16 (normal numbers, radix expansions, Pisot numbers, Salem
+  # numbers), 11A63 (radix representation; digital problems), 11R06
+  # (PV-numbers and generalizations), 37E05 (dynamical systems involving
+  # maps of the interval). arXiv: math.NT, math.DS. math-ph /
+  # 00A79 because the narrative states the physical application: the Scope
+  # section of the README identifies physical time with this arithmetic,
+  # and states that as an identification of the author's framework, not as
+  # a theorem. No compared statement is a physical claim.
+  arxiv: ["math.NT", "math.DS", "math-ph"]
+  msc2020: ["11K16", "11A63", "11R06", "37E05", "00A79"]
+
+sources:
+  - title: "Greedy expansions of 1/m in base the real root of x^4 = x + 1"
+    authors:
+      - "Stephanie Alexander"
+    type: "original-proof"
+    location: "README.md sections 1-2; Challenge.lean and Solution.lean"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Compared statements 1 and 2 are first presented in this development,
+      as far as the author's prior-art check reaches: that the greedy
+      Q-expansion of 1/m is not eventually periodic for every m >= 2
+      (statement 1), and that no rational in (0, 1/5000) has an eventually
+      periodic greedy Q-expansion (statement 2); statement 3 is
+      non-vacuity. The seven-zeros tail bound 2.43 and the certificate
+      checker are this development's (the prior-art search was for the
+      statements and did not look separately for earlier uses of this
+      bound); the escape idea is Akiyama's (see the next source).
+  - title: "A family of non-sofic beta expansions"
+    authors:
+      - "Shigeki Akiyama"
+    id: "Ergodic Theory and Dynamical Systems 36 (2016), 343-354; DOI 10.1017/etds.2014.60; arXiv:1401.6329"
+    type: "paper"
+    location: "Lemma 2.1 and Theorem 1.1"
+    relationship: "background"
+    note: >-
+      Lemma 2.1: if a conjugate gamma of beta has |gamma| > 1 and the image
+      of an orbit point at gamma exceeds floor(beta)/(|gamma| - 1), the orbit
+      is not eventually periodic (stated for the expansion of 1, to show
+      that beta is not a Parry number). Theorem 1.1: the root of
+      x^n - x - 1 is a Parry number only for n = 2, 3; for n = 4, this Q, the
+      expansion of 1 escapes at step 35. The entry uses the same escape idea
+      at the points 1/m and at the rationals below 1/5000, with the
+      threshold sharpened from about 15.79 to 2.43 by the digit rule; the
+      tail bound is proved here by its own argument. Read in full (arXiv
+      version).
+  - title: "Pisot numbers and greedy algorithm"
+    authors:
+      - "Shigeki Akiyama"
+    id: "Number Theory: Diophantine, Computational and Algebraic Aspects (Eger, 1996), de Gruyter, Berlin 1998, 9-22; DOI 10.1515/9783110809794.9"
+    type: "paper"
+    location: "Propositions 3 and 4 and the example after Proposition 4"
+    relationship: "background"
+    note: >-
+      Proposition 3: if some conjugate has modulus at least beta (and the
+      ratio is not a root of unity), no rational in (0, 1) has a periodic
+      greedy expansion. Q is outside that regime, since |sigma| = 1.0633 is
+      less than Q. In base sqrt 2, 1/5 has a non-periodic expansion; the
+      text remarks that non-periodicity of a fixed element is usually easy
+      to show. Read in the author-hosted copy; the printed version was not
+      compared.
+  - title: "On periodic expansions of Pisot numbers and Salem numbers"
+    authors:
+      - "Klaus Schmidt"
+    id: "Bulletin of the London Mathematical Society 12 (1980), 269-278; DOI 10.1112/blms/12.4.269"
+    type: "paper"
+    location: "main theorems (as quoted by Charlier, Cisternino and Kreczman, and for purely periodic expansions by Adamczewski, Frougny, Siegel and Steiner)"
+    relationship: "background"
+    note: >-
+      For a Pisot number every element of Q(beta) in [0, 1) is eventually
+      periodic; if every rational in [0, 1) is eventually periodic, beta is
+      Pisot or Salem; if beta is neither, the eventually periodic rationals
+      are nowhere dense. Nowhere density excludes no single 1/m, since the
+      points 1/m are themselves nowhere dense. Known here through
+      quotations; the paper itself was not read.
+  - title: "On periodic alternate base expansions"
+    authors:
+      - "Emilie Charlier"
+      - "Celia Cisternino"
+      - "Savinien Kreczman"
+    id: "Journal of Number Theory 254 (2024), 184-198; DOI 10.1016/j.jnt.2023.07.008; arXiv:2206.01810"
+    type: "paper"
+    location: "Theorem 3 and Section 5"
+    relationship: "background"
+    note: >-
+      Generalizes Schmidt's nowhere density to alternate bases and gives a
+      new proof through the conjugate identity x = sum of digits over powers
+      of a conjugate, the identity the escape argument contradicts. The
+      non-periodic rationals it produces lie near 1/beta and near a dense
+      set, not at 1/m.
+  - title: "Rational numbers with purely periodic beta-expansion"
+    authors:
+      - "Boris Adamczewski"
+      - "Christiane Frougny"
+      - "Anne Siegel"
+      - "Wolfgang Steiner"
+    id: "Bulletin of the London Mathematical Society 42 (2010), 538-552; DOI 10.1112/blms/bdq019; arXiv:0907.0206"
+    type: "paper"
+    location: "Proposition 2.1"
+    relationship: "background"
+    note: >-
+      If beta is not a Pisot unit, there are arbitrarily small rationals
+      without a purely periodic expansion. Statement 2 is stronger for this
+      Q: no rational below 1/5000 has even an eventually periodic one.
+  - title: "Periodic representations in algebraic bases"
+    authors:
+      - "Vitezslav Kala"
+      - "Tomas Vavra"
+    id: "Monatshefte fur Mathematik 188 (2019), 109-119; DOI 10.1007/s00605-017-1151-x; arXiv:1709.04143"
+    type: "paper"
+    location: "Theorem 1.1 and Theorem 3.4"
+    relationship: "background"
+    note: >-
+      Contrast: a base with no conjugate on the unit circle, Q among them,
+      gives every element of Q(beta) an eventually periodic representation
+      over some finite digit set, through 1/n periodic for every n. So the
+      compared statements hold for the greedy expansion (digits 0 and 1)
+      only.
+
+status:
+  scope: >-
+    Formalized: three compared theorems,
+    QuarticTick.unit_fraction_not_eventually_periodic,
+    QuarticTick.small_rational_not_eventually_periodic and
+    QuarticTick.exists_quartic, hypotheses inline and no definition carried
+    by the Challenge. Proved in the repository, not compared: the tail bound
+    (QuarticEscape.tail_bound) and the escape criterion
+    (QuarticEscape.not_eventually_periodic_of_escape), the soundness of the
+    certificate checker (QuarticEscape.run_sound), and a control showing
+    that the hypothesis Q^4 = Q + 1 is used: for the golden ratio the orbit
+    of 1/2 returns after three steps (QuarticTick.control_golden_returns).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Anthropic Claude (Fable/Opus-class, 2026)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted proof drafting and error-loop iteration against lake
+        build under the author's direction. Claude designed the certificate
+        checker and its exact Python mirror, wrote the Lean modules, and
+        assembled the Challenge and Solution. Every compared declaration was
+        axiom-audited, and the certificate module was re-elaborated
+        independently of the build.
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        Statements fixed first; the proof plan (the complex place, the
+        seven-zeros tail bound, one checker for both statements) was set
+        before the Lean was written.
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: >-
+        Author-directed target selection, statement design and framing;
+        acceptance by the author.
+
+fidelity:
+  divergences: >-
+    (a) EVENTUAL PERIODICITY. "The orbit of x is eventually periodic" is
+    written as the existence of n and p > 0 with T^(n+p) x = T^n x, on the
+    real orbit; for x in [0, 1) this is eventual periodicity of the greedy
+    expansion. (b) THE TICK. T is x -> Int.fract (Q x), applied to 1/m and
+    to r as real numbers; the hypotheses Q^4 = Q + 1 and 1 < Q determine Q.
+    (c) THE RANGE. Statement 2 covers the rationals in (0, 1/5000) only; the
+    bound is the range the single run was set to cover, not a threshold in the
+    mathematics.
+  notes: >-
+    The certificates are checked by decide +kernel: ten chunks of 500 values
+    of m (nine of 500, one of 499) for statement 1 with m <= 5000, and one branching run for statement
+    2. An independent check outside Lean, sanity/escape.py, follows the orbit
+    of 1/m in exact rational coordinates and finds the escape past 2.43 for
+    every m = 2, ..., 300 (sanity/escape_output.txt).
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Self-assessed by the author. The prior-art check behind the sources
+    above was made in AI-assisted (Claude) sessions under the author's
+    direction and checked by a separate claim-audit pass; that is the
+    author's own checking, not a distinct review. BUILD.txt records the
+    exact technical verification performed. No independent human peer
+    review or endorsement is implied.
+
+alignment:
+  namespace: "QuarticTick"
+  statements:
+    - source: "this work: the greedy Q-expansion of 1/m is not eventually periodic"
+      lean: "QuarticTick.unit_fraction_not_eventually_periodic"
+      module: "Solution"
+      status: "proved"
+      note: "For every m >= 2."
+    - source: "this work: no rational below 1/5000 has an eventually periodic greedy Q-expansion"
+      lean: "QuarticTick.small_rational_not_eventually_periodic"
+      module: "Solution"
+      status: "proved"
+      note: "For every rational r with 0 < r < 1/5000."
+    - source: "this work: non-vacuity of the hypotheses"
+      lean: "QuarticTick.exists_quartic"
+      module: "Solution"
+      status: "proved"
+      note: "A real Q > 1 with Q^4 = Q + 1 exists."
+
+acknowledgements: >-
+  Built on Mathlib and the Lean 4 toolchain. The development used Anthropic
+  Claude in Claude Code under the author's direction.

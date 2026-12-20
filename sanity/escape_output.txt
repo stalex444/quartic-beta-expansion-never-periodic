@@ -1,0 +1,13 @@
+|sigma| = 1.06333693882, tail bound 1/(|sigma|(1-|sigma|^-8)) = 2.4227596 < 2.43
+m = 2: |y_k| > 2.43 first at k = 34 (|y_k| = 2.58107)
+m = 3: |y_k| > 2.43 first at k = 27 (|y_k| = 2.54846)
+m = 4: |y_k| > 2.43 first at k = 30 (|y_k| = 2.536)
+m = 5: |y_k| > 2.43 first at k = 21 (|y_k| = 2.46184)
+m = 6: |y_k| > 2.43 first at k = 20 (|y_k| = 2.4686)
+m = 7: |y_k| > 2.43 first at k = 32 (|y_k| = 2.51913)
+m = 8: |y_k| > 2.43 first at k = 22 (|y_k| = 2.56809)
+m = 9: |y_k| > 2.43 first at k = 24 (|y_k| = 2.55324)
+m = 10: |y_k| > 2.43 first at k = 31 (|y_k| = 2.4848)
+m = 11: |y_k| > 2.43 first at k = 29 (|y_k| = 2.43332)
+m = 12: |y_k| > 2.43 first at k = 24 (|y_k| = 2.56468)
+m = 2..300: every 1/m escapes; latest first escape k = 65 at m = 183
